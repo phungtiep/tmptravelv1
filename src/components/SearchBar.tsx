@@ -93,7 +93,7 @@ export default function SearchBar({ locale }: { locale: Locale }) {
         </label>
         <label className="flex flex-col justify-center gap-0.5 rounded-xl border px-3 py-1.5">
           <span className="text-[11px] font-semibold leading-none text-gray-400">{t(locale, "date")}</span>
-          <span className="flex items-center gap-2">
+          <span className="relative flex items-center gap-2">
             <CalendarDays className="h-4 w-4 shrink-0 text-gray-400" />
             <input
               type="date"
@@ -102,6 +102,11 @@ export default function SearchBar({ locale }: { locale: Locale }) {
               className="w-full bg-transparent text-sm outline-none"
               aria-label="Date"
             />
+            {!date ? (
+              <span className="pointer-events-none absolute inset-y-0 left-6 flex items-center text-sm text-gray-400">
+                {locale === "vi" ? "Chọn ngày" : "Select a date"}
+              </span>
+            ) : null}
           </span>
         </label>
         <label className="flex flex-col justify-center gap-0.5 rounded-xl border px-3 py-1.5">

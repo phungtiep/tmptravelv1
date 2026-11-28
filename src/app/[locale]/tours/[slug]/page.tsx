@@ -6,7 +6,6 @@ import BookingWidget from "@/components/BookingWidget";
 import Gallery from "@/components/Gallery";
 import { JsonLd, breadcrumbJsonLd } from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
-import { Badge } from "@/components/ui";
 import { PRODUCTS, findDestination, findProduct } from "@/lib/data/products";
 import { HOTLINE_DISPLAY, HOTLINE_TEL, SITE_URL, WHATSAPP_URL, type Locale } from "@/lib/constants";
 import { t } from "@/lib/i18n";
@@ -123,7 +122,6 @@ export default async function ProductDetailPage({
             <span className="flex items-center gap-1">
               <Star className="h-4 w-4 text-gray-400" /> {t(loc, "no_rating")}
             </span>
-            <Badge tone="grey">{t(loc, "demo_badge")}</Badge>
           </p>
 
           <p className="mt-4 text-gray-700 leading-relaxed">

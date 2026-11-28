@@ -9,6 +9,25 @@ detail, booking engine (server-validated prices), admin dashboard (read-only
 demo), SEO basics, payment adapter (sandbox only), Supabase schema + seed.
 See `ARCHITECTURE.md` for the full picture.
 
+## v10 — Booking widget: date placeholder, customer copy, DEMO labels removed (28/11/2026)
+
+- **Giá Jeep Tour:** kiểm tra trực tiếp trang live tmptravel.info.vn —
+  giá Jeep đúng là "From ₫3,400,000 / group", Total ₫3,400,000. Giá
+  ₫650,000/người trong ảnh chụp thứ 2 của Thuy là giá của tour khác
+  (Saigon Street Food Tour, giá tham khảo theo người) — không phải giá
+  Jeep. Nếu ảnh đó chụp trên trang Jeep thì đó là trang cũ còn lưu
+  trong cache điện thoại.
+- **Ô ngày trống:** ô chọn ngày trong widget đặt tour (và ô tìm kiếm)
+  giờ hiện chữ "Chọn ngày"/"Select a date" khi chưa chọn — trước đây
+  Safari trên iPhone không hiện gì nên ô trông trống trơn.
+- **Chữ "dân dev" lọt ra ngoài:** dòng "Final price is re-validated
+  server-side… browser-sent prices are never trusted" dưới tổng tiền
+  đã đổi thành câu cho khách: "Giá cuối cùng sẽ được xác nhận trước
+  khi bạn hoàn tất đặt chỗ."
+- **Nhãn DEMO DATA:** đã gỡ khỏi trang chi tiết tour và khỏi footer —
+  khách vào web live không nên thấy chữ DEMO. Ghi chú demo vẫn còn
+  trong README/admin.
+
 ## v9 — Mobile hero + floating bar fixes (28/11/2026)
 
 - **Hero bị cắt trên điện thoại (lỗi Thuy báo 13:45, xem trên iPhone):**

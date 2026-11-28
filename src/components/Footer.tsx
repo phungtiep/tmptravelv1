@@ -34,9 +34,6 @@ export default function Footer({ locale }: { locale: Locale }) {
             <span className="font-semibold">WhatsApp: </span>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-700 hover:underline">{HOTLINE_DISPLAY}</a>
           </p>
-          <p className="mt-3 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-            {t(locale, "demo_badge")} — {locale === "vi" ? "danh mục demo" : "demo catalogue"}
-          </p>
         </div>
         {col(t(locale, "footer_services"), [
           { label: t(locale, "nav_tours"), href: `/${locale}/tours` },

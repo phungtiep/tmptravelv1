@@ -83,12 +83,19 @@ export default function BookingWidget({
           <span className="mb-1 flex items-center gap-1 text-sm font-semibold text-gray-700">
             <CalendarDays className="h-4 w-4" /> {t(locale, "date")}
           </span>
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
-          />
+          <span className="relative block">
+            <input
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="w-full rounded-xl border px-3 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            />
+            {!date ? (
+              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-gray-400">
+                {locale === "vi" ? "Chọn ngày" : "Select a date"}
+              </span>
+            ) : null}
+          </span>
         </label>
         <label className="block">
           <span className="mb-1 flex items-center gap-1 text-sm font-semibold text-gray-700">
@@ -148,8 +155,8 @@ export default function BookingWidget({
       </div>
       <p className="mt-1 text-xs text-gray-500">
         {locale === "vi"
-          ? "Giá cuối cùng được xác thực lại từ hệ thống khi đặt — không tin giá gửi từ trình duyệt."
-          : "Final price is re-validated server-side at booking — browser-sent prices are never trusted."}
+          ? "Giá cuối cùng sẽ được xác nhận trước khi bạn hoàn tất đặt chỗ."
+          : "Final price will be confirmed before you complete your booking."}
       </p>
       <button
         onClick={go}
