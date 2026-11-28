@@ -91,27 +91,33 @@ export default function SearchBar({ locale }: { locale: Locale }) {
             ))}
           </select>
         </label>
-        <label className="flex items-center gap-2 rounded-xl border px-3 py-2.5">
-          <CalendarDays className="h-4 w-4 shrink-0 text-gray-400" />
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="w-full bg-transparent text-sm outline-none"
-            aria-label="Date"
-          />
+        <label className="flex flex-col justify-center gap-0.5 rounded-xl border px-3 py-1.5">
+          <span className="text-[11px] font-semibold leading-none text-gray-400">{t(locale, "date")}</span>
+          <span className="flex items-center gap-2">
+            <CalendarDays className="h-4 w-4 shrink-0 text-gray-400" />
+            <input
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="w-full bg-transparent text-sm outline-none"
+              aria-label="Date"
+            />
+          </span>
         </label>
-        <label className="flex items-center gap-2 rounded-xl border px-3 py-2.5">
-          <Users className="h-4 w-4 shrink-0 text-gray-400" />
-          <input
-            type="number"
-            min={1}
-            max={45}
-            value={guests}
-            onChange={(e) => setGuests(Number(e.target.value) || 1)}
-            className="w-full bg-transparent text-sm outline-none"
-            aria-label="Guests"
-          />
+        <label className="flex flex-col justify-center gap-0.5 rounded-xl border px-3 py-1.5">
+          <span className="text-[11px] font-semibold leading-none text-gray-400">{t(locale, "guests")}</span>
+          <span className="flex items-center gap-2">
+            <Users className="h-4 w-4 shrink-0 text-gray-400" />
+            <input
+              type="number"
+              min={1}
+              max={45}
+              value={guests}
+              onChange={(e) => setGuests(Number(e.target.value) || 1)}
+              className="w-full bg-transparent text-sm outline-none"
+              aria-label="Guests"
+            />
+          </span>
         </label>
         <button
           type="submit"

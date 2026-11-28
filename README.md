@@ -9,6 +9,26 @@ detail, booking engine (server-validated prices), admin dashboard (read-only
 demo), SEO basics, payment adapter (sandbox only), Supabase schema + seed.
 See `ARCHITECTURE.md` for the full picture.
 
+## v9 — Mobile hero + floating bar fixes (28/11/2026)
+
+- **Hero bị cắt trên điện thoại (lỗi Thuy báo 13:45, xem trên iPhone):**
+  hero đặt chiều cao cố định 560px nhưng nội dung xếp chồng trên mobile
+  (badge + tiêu đề 4 dòng + phụ đề + ô tìm kiếm 5 hàng) cao hơn 560px,
+  lại căn giữa nên dòng đầu tiêu đề bị đẩy ra khỏi mép trên (khuất sau
+  header) và dòng hotline/WhatsApp tràn xuống đè lên các thẻ danh mục
+  (vệt chữ mờ "ine 84…" / "Whats…" trong ảnh chụp). Sửa: hero dùng
+  `min-h` thay cho `h` cố định, thêm đệm `py-12`, tiêu đề mobile nhỏ
+  lại (`text-4xl` thay cho `text-5xl`) — hero giờ cao theo nội dung.
+- **Nút nổi che nội dung:** cụm 3 nút tròn/viên góc phải dưới (gọi,
+  WhatsApp, "Đặt ngay") trôi trên nội dung và che mất chữ thẻ
+  Attractions khi cuộn. Thay bằng thanh tác vụ cố định full-width ở
+  đáy màn hình mobile: nền trắng đặc, 3 nút đều nhau Gọi ngay /
+  WhatsApp / Đặt ngay, có đệm safe-area; nội dung cuối trang đã có
+  sẵn 96px đệm nên không bị che.
+- **Ô ngày đi trống trên mobile:** ô `type="date"` chưa chọn ngày thì
+  Safari mobile không hiện gì. Thêm nhãn nhỏ "Ngày đi"/"Date" (và
+  "Số khách"/"Guests") phía trên ô nhập.
+
 ## v8 — Header icons + wrap fix (28/11/2026)
 
 - **Header icons:** every nav item now has an icon (Tour = compass, Hoạt

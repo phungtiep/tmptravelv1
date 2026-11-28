@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone, Ticket } from "lucide-react";
 import { BRAND_NAME, HOTLINE_DISPLAY, HOTLINE_TEL, WHATSAPP_URL, type Locale } from "@/lib/constants";
 import { t } from "@/lib/i18n";
 
@@ -67,30 +67,43 @@ export default function Footer({ locale }: { locale: Locale }) {
 }
 
 export function FloatingContact({ locale }: { locale: Locale }) {
+  // Mobile-only bottom action bar: full-width, solid background, three equal
+  // buttons. The old floating stack (phone + WhatsApp circles + "Book now"
+  // pill, bottom-right) floated over page content and covered cards while
+  // scrolling. Body already reserves 96px + safe-area at the bottom on
+  // mobile (see globals.css), so this bar never hides page-end content.
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 md:hidden">
-      <a
-        href={HOTLINE_TEL}
-        aria-label="Call hotline"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg"
-      >
-        <Phone className="h-5 w-5" />
-      </a>
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg"
-      >
-        <MessageCircle className="h-5 w-5" />
-      </a>
-      <Link
-        href={`/${locale}/tours`}
-        className="flex h-12 items-center justify-center rounded-full bg-cta-500 px-4 text-sm font-bold text-white shadow-lg"
-      >
-        {t(locale, "book_now")}
-      </Link>
+    <div
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white shadow-[0_-4px_20px_rgba(10,61,145,0.12)] md:hidden"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    >
+      <div className="grid grid-cols-3">
+        <a
+          href={HOTLINE_TEL}
+          aria-label="Call hotline"
+          className="flex flex-col items-center gap-0.5 py-2.5 text-brand-700 transition active:bg-brand-50"
+        >
+          <Phone className="h-5 w-5" />
+          <span className="text-[11px] font-bold">{t(locale, "call_now")}</span>
+        </a>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="flex flex-col items-center gap-0.5 border-x border-gray-100 py-2.5 text-[#1eb856] transition active:bg-green-50"
+        >
+          <MessageCircle className="h-5 w-5" />
+          <span className="text-[11px] font-bold">WhatsApp</span>
+        </a>
+        <Link
+          href={`/${locale}/tours`}
+          className="flex flex-col items-center gap-0.5 bg-cta-500 py-2.5 text-white transition active:bg-cta-600"
+        >
+          <Ticket className="h-5 w-5" />
+          <span className="text-[11px] font-bold">{t(locale, "book_now")}</span>
+        </Link>
+      </div>
     </div>
   );
 }

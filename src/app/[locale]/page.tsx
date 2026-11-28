@@ -52,9 +52,13 @@ export default async function HomePage({
 
   return (
     <div>
-      {/* Hero — search overlaid on the image */}
+      {/* Hero — search overlaid on the image. min-h (not fixed h): on mobile
+          the stacked content (badge + 4-line H1 + subtitle + 5-row search
+          card) is taller than 560px; a fixed height with justify-center
+          pushed the H1's first line out of the top and spilled the hotline
+          line over the category cards below. */}
       <section className="relative">
-        <div className="relative h-[560px] w-full sm:h-[620px]">
+        <div className="relative min-h-[560px] w-full sm:min-h-[620px]">
           <Image
             src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=2000&q=80"
             alt={loc === "vi" ? "Vịnh Hạ Long, Việt Nam" : "Ha Long Bay, Vietnam"}
@@ -64,11 +68,11 @@ export default async function HomePage({
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-brand-900/70 via-brand-900/30 to-brand-900/70" />
-          <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4">
+          <div className="relative mx-auto flex min-h-[560px] w-full max-w-7xl flex-col justify-center px-4 py-12 sm:min-h-[620px] sm:py-0">
             <Badge tone="cta" className="mb-4 w-fit bg-white/95 text-cta-700 shadow">
               {t(loc, "hero_badge")}
             </Badge>
-            <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
               {t(loc, "hero_title")}
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">{t(loc, "hero_subtitle")}</p>
